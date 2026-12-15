@@ -8,6 +8,7 @@ import { iniciarParticulas } from './modules/particulas.js';
 import { iniciarFlowButton } from './modules/flow-button.js';
 import { iniciarNavbar } from './modules/navbar.js';
 import { iniciarScroll } from './modules/scroll.js';
+import { iniciarCopiarEmail } from './modules/copiar-email.js';
 
 // 1. Primeiro monta o HTML que vem dos dados (projetos e competências)...
 montarProjetos();
@@ -18,4 +19,5 @@ iniciarParticulas();
 iniciarDesenhos();
 iniciarFlowButton();
 iniciarNavbar();
+iniciarCopiarEmail();
 iniciarScroll(); // por último: precisa de todos os elementos .rv já na página

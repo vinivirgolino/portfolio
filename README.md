@@ -19,8 +19,8 @@ duplo clique (`file://`). Use um servidor local:
 index.html              HTML de todas as seções
 cv.pdf                  currículo (botão "Baixar CV")
 _headers                cabeçalhos de segurança do Cloudflare Pages (CSP, HSTS...)
-assets/img/             prints, máscaras dos vídeos e favicon
-assets/vid/             vídeos-demo dos apps
+assets/img/             foto, prints, capa do vídeo da Cavic, máscaras dos vídeos e favicon
+assets/vid/             vídeos-demo dos apps e gravação do site da Cavic
 css/base.css            cores (variáveis), fontes, reset
 css/layout.css          menu, início, seções, rodapé e celular
 css/components.css      botões, cartões de projeto, marquee, pop-up, animações
@@ -34,6 +34,7 @@ js/modules/             cada comportamento num arquivo:
   desenhos.js           formas pontilhadas de cada projeto
   particulas.js         pontinhos do fundo e partículas do início
   marquee.js            faixas de competências e pop-up "Ver mais"
+  copiar-email.js       clique no e-mail copia o endereço e mostra um aviso
   flow-button.js        contorno tracejado nos botões (hover)
   scroll.js             aparecer ao rolar, rolagem suave e parallax
   util.js               funções pequenas usadas por todos

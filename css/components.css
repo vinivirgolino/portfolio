@@ -144,7 +144,7 @@
 
 /* ========== cartões de projeto ========== */
 
-/* quadro de imagem 4:3 */
+/* quadro de mídia 4:3, igual em todos os projetos */
 .media {
   aspect-ratio: 4 / 3;
   display: grid;
@@ -153,6 +153,15 @@
   overflow: hidden;
   background: var(--card);
   border: 1px solid rgba(255, 255, 255, .16);
+}
+
+/* gravação de site (16:9): quadro 16:10, corta só um pouco das laterais */
+.media.wide {
+  aspect-ratio: 16 / 10;
+}
+
+.media.wide .fill {
+  object-position: center;
 }
 
 /* apps: sem quadro, só o celular do vídeo recortado pela máscara */
@@ -311,14 +320,51 @@
   animation-name: mq-rev;
 }
 
+/* Quando o JS move a faixa (marquee.js), a animação CSS fica desligada. */
+.mq-track.js {
+  animation: none;
+}
+
 @keyframes mq {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes mq-rev {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Celular e tablet (sem mouse): a máscara em degradê obriga o Safari a
+   redesenhar a faixa inteira a cada quadro, e isso travava. Lá as pontas
+   somem com um degradê da cor do fundo por cima, que custa quase nada. */
+@media (hover: none) {
+  .mq {
+    position: relative;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .mq::before,
+  .mq::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 12%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .mq::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg), transparent);
+  }
+
+  .mq::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg), transparent);
+  }
 }
 
 .mi {
@@ -444,6 +490,17 @@
   filter: none;
 }
 
+/* No celular, o desfoque da entrada pesa muito em blocos grandes (como o das
+   faixas de tecnologias, que já estão animando): lá a entrada é só subir e
+   aparecer, sem desfoque, e mais rápido. */
+@media (hover: none) {
+  .rv {
+    filter: none;
+    transform: translateY(24px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+}
+
 /* a mídia do projeto cresce um pouco ao aparecer */
 .proj .media {
   transform: scale(.94);
@@ -460,4 +517,58 @@
     transform: none;
     filter: none;
   }
+}
+
+/* ========== aviso "E-mail copiado" (js/modules/copiar-email.js) ========== */
+
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 16px;
+  border-radius: 999px;
+  background: rgba(9, 22, 52, .82);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+  opacity: 0;
+  transform: translate(-50%, 16px) scale(.96);
+  pointer-events: none;
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+
+.aviso.on {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.aviso svg {
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;
+  stroke: #0c1d42;
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* esconde o botão de play nativo que o iPhone desenha por cima do vídeo */
+#projects video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+#projects video::-webkit-media-controls {
+  display: none !important;
 }

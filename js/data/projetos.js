@@ -12,6 +12,7 @@
  *   detalhes    segundo parágrafo (opcional)
  *   tecnologias nomes que aparecem com ícone (os nomes batem com js/data/icones.js)
  *   imagem      print do site (preenche o quadro)        -> use para sites
+ *   videoSite   gravação do site (quadro 16:9, usa imagem como capa)
  *   video       vídeo-demo do app + mascara (PNG que recorta o celular) -> use para apps
  *   site        link "Ver site" (opcional)
  *   github      link "Código no GitHub"
@@ -27,7 +28,8 @@ export const projetos = [
     detalhes:
       'Desenvolvi o site, migrei domínio e e-mail da loja e configurei a hospedagem no Cloudflare Pages com deploy automático pelo GitHub. Reforcei a segurança com cabeçalhos CSP e HSTS e trabalhei o SEO local com dados estruturados, sitemap e Google Search Console.',
     tecnologias: ['HTML5', 'CSS3', 'JavaScript', 'Cloudflare', 'SEO local', 'CSP e HSTS'],
-    imagem: 'assets/img/cavic.jpg',
+    imagem: 'assets/img/cavic-poster.jpg',
+    videoSite: 'assets/vid/cavic.mp4',
     site: 'https://cavicbordados.com.br/',
     github: 'https://github.com/vinivirgolino/cavic-bordados',
   },

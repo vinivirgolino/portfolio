@@ -21,6 +21,12 @@ function midia(p) {
         preload="metadata" aria-label="Vídeo-demo do app ${p.titulo}"></video>
     </div>`;
   }
+  if (p.videoSite) {
+    return `<div class="media wide">
+      <video class="fill" src="${p.videoSite}" poster="${p.imagem}" autoplay muted loop playsinline
+        preload="metadata" aria-label="Vídeo navegando pelo site ${p.titulo}"></video>
+    </div>`;
+  }
   return `<div class="media">
     <img class="fill" src="${p.imagem}" alt="Página inicial do site ${p.titulo}" loading="lazy">
   </div>`;
@@ -38,7 +44,7 @@ function cartao(p) {
 
   return `<article class="proj rv">
     <div class="pline" aria-hidden="true"><span>${p.titulo}</span></div>
-    <div class="glyph" aria-hidden="true"><canvas data-desenho="${p.desenho}"></canvas></div>
+    <div class="glyph" data-desenho="${p.desenho}" aria-hidden="true"><canvas data-desenho="${p.desenho}"></canvas></div>
     ${midia(p)}
     <div>
       <h3><span class="tt">${p.titulo}</span>${etiqueta}</h3>
@@ -64,6 +70,47 @@ export function montarProjetos() {
     v.style.webkitMaskImage = url;
     v.style.maskImage = url;
   });
+
+  iniciarVideos();
+}
+
+/*
+ * Vídeos em loop sem som, tocando sozinhos.
+ * No iPhone, vídeo criado por innerHTML às vezes não toca sozinho e mostra o
+ * botão de play. Por isso o JS liga "mudo" e "inline" de novo, dá play quando
+ * o vídeo aparece na tela (e pausa fora dela, para economizar bateria) e, se o
+ * sistema bloquear (ex.: modo de economia de energia), tenta de novo no
+ * primeiro toque da pessoa na página.
+ */
+function iniciarVideos() {
+  const videos = $$('#projects video');
+  const tocar = (v) => v.play().catch(() => {});
+
+  videos.forEach((v) => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.loop = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+  });
+
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting) tocar(e.target);
+      else e.target.pause();
+    });
+  }, { threshold: 0.15 });
+  videos.forEach((v) => observador.observe(v));
+
+  const destravar = () => {
+    videos.forEach((v) => {
+      const r = v.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) tocar(v);
+    });
+  };
+  addEventListener('touchstart', destravar, { once: true, passive: true });
+  addEventListener('click', destravar, { once: true });
 }
 
 /* ---------- 2. desenhos de partículas ---------- */

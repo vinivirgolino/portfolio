@@ -13,8 +13,14 @@ const fundo = $('#dots');
 const ctxFundo = fundo.getContext('2d');
 let pontinhos = [], FW = 0, FH = 0;
 
+// Os pontinhos usam só 4 níveis de transparência: assim cada nível é
+// desenhado de uma vez (4 comandos por quadro em vez de um por ponto).
+const NIVEIS = [0.08, 0.12, 0.16, 0.2];
+
 function prepararFundo() {
-  const dpr = densidade();
+  // No celular o fundo é desenhado em resolução 1x: os pontos são tão
+  // pequenos e apagados que não dá para ver diferença, e pesa bem menos.
+  const dpr = temMouse ? densidade() : 1;
   FW = innerWidth;
   FH = innerHeight;
   fundo.width = FW * dpr;
@@ -25,7 +31,7 @@ function prepararFundo() {
     x: Math.random() * FW,
     y: Math.random() * FH,
     tam: 0.8 + Math.random() * 1.1,
-    alfa: 0.06 + Math.random() * 0.16,
+    nivel: Math.floor(Math.random() * NIVEIS.length),
     vx: (Math.random() - 0.3) * 0.12,
     vy: -0.05 - Math.random() * 0.18, // sobem devagar
     fase: Math.random() * Math.PI * 2,
@@ -34,6 +40,7 @@ function prepararFundo() {
 
 function desenharFundo(t) {
   ctxFundo.clearRect(0, 0, FW, FH);
+  const porNivel = NIVEIS.map(() => []);
   for (const d of pontinhos) {
     if (!menosMovimento) {
       d.x += d.vx + Math.sin(t / 2400 + d.fase) * 0.08;
@@ -43,9 +50,14 @@ function desenharFundo(t) {
       if (d.x > FW + 4) d.x = -4;
       if (d.x < -4) d.x = FW + 4;
     }
-    ctxFundo.fillStyle = `rgba(255,255,255,${d.alfa})`;
-    ctxFundo.fillRect(d.x, d.y, d.tam, d.tam);
+    porNivel[d.nivel].push(d);
   }
+  porNivel.forEach((grupo, i) => {
+    ctxFundo.fillStyle = `rgba(255,255,255,${NIVEIS[i]})`;
+    ctxFundo.beginPath();
+    for (const d of grupo) ctxFundo.rect(d.x, d.y, d.tam, d.tam);
+    ctxFundo.fill();
+  });
 }
 
 /* ---------- partículas do início ---------- */
@@ -242,8 +254,12 @@ export function iniciarParticulas() {
   // A forma "</>" usa a fonte Inter Tight: refaz quando ela terminar de carregar.
   document.fonts.ready.then(prepararInicio);
 
+  let quadro = 0;
   const loop = (t) => {
-    desenharFundo(t);
+    // No celular o fundo anda a 30 quadros por segundo: o movimento é tão
+    // lento que ninguém nota, e sobra fôlego para o resto da página.
+    quadro++;
+    if (temMouse || quadro % 2 === 0) desenharFundo(t);
     if (inicioVisivel) desenharInicio(t);
     if (!menosMovimento) requestAnimationFrame(loop);
   };

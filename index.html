@@ -80,6 +80,10 @@
       <div class="wrap sec">
         <div class="label rv">Sobre</div>
         <div class="about rv">
+          <figure class="foto">
+            <img src="assets/img/foto.jpg" alt="Foto de Vinicius Virgolino" width="720" height="900" loading="lazy" decoding="async">
+          </figure>
+          <div class="about-txt">
           <h2>Perfil profissional</h2>
           <p>Estou no <b>5º semestre de Engenharia de Software</b> na PUC-Campinas, com formatura prevista para dezembro de 2028. Busco <b>oportunidades em desenvolvimento de software</b> para contribuir com equipes em produtos reais e seguir evoluindo tecnicamente.</p>
           <p>Atuo de ponta a ponta, da interface ao back-end e ao banco de dados, em apps mobile e na web. Entre os projetos que entreguei estão o site institucional de um cliente real, um app de investimento simulado para startups universitárias, um sistema de alertas climáticos para pequenos produtores rurais e um sistema web de gestão de notas.</p>
@@ -87,6 +91,7 @@
             <span>Curso<b>Engenharia de Software</b></span>
             <span>Faculdade<b>PUC-Campinas</b></span>
             <span>Formatura<b>Dez/2028</b></span>
+          </div>
           </div>
         </div>
       </div>
@@ -113,9 +118,11 @@
           <!-- lista completa, preenchida por js/modules/marquee.js -->
           <div class="pop" id="sk-pop" role="dialog" aria-label="Todas as competências" hidden></div>
         </div>
-        <div class="rv">
-          <h2>Tecnologias e ferramentas</h2>
-          <!-- duas faixas que andam em sentidos opostos -->
+        <div>
+          <h2 class="rv">Tecnologias e ferramentas</h2>
+          <!-- duas faixas que andam em sentidos opostos. Elas NÃO usam a
+               animação de entrada (.rv): assim já estão rodando quando
+               chegam na tela, em vez de esperar a entrada terminar. -->
           <div class="mq"><div class="mq-track" id="mq1"></div></div>
           <div class="mq"><div class="mq-track rev" id="mq2"></div></div>
         </div>

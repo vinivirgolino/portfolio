@@ -20,11 +20,28 @@ function iniciarRevelar() {
     });
   }, { threshold: 0.12 });
 
-  $$('.rv').forEach((el, i) => {
+  const itens = $$('.rv');
+  itens.forEach((el, i) => {
     // No início os itens entram um depois do outro (efeito cascata).
     if (el.closest('.top')) el.style.transitionDelay = `${0.05 + i * 0.1}s`;
     observador.observe(el);
   });
+
+  // Reserva: além do observador, confere na rolagem (no máximo uma vez por
+  // quadro) quem já está na tela. Em alguns navegadores dentro de iframes o
+  // observador avisa atrasado e a seção demorava a aparecer.
+  let agendado = false;
+  const conferir = () => {
+    agendado = false;
+    for (const el of itens) {
+      if (el.classList.contains('on')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.92 && r.bottom > 0) el.classList.add('on');
+    }
+  };
+  addEventListener('scroll', () => {
+    if (!agendado) { agendado = true; requestAnimationFrame(conferir); }
+  }, { passive: true });
 }
 
 /* ---------- 2. rolagem suave com inércia ---------- */
@@ -87,14 +104,25 @@ function iniciarRolagemSuave() {
 /* ---------- 3. parallax dos desenhos ---------- */
 
 function iniciarParallax() {
-  if (menosMovimento) return;
+  // Os desenhos só aparecem no computador; no celular não há o que mover,
+  // e esse cálculo a cada quadro deixava a página travada.
+  if (menosMovimento || !temMouse) return;
   const desenhos = $$('.glyph');
+  let ultimoY = -1;
   const quadro = () => {
-    for (const d of desenhos) {
-      const r = d.parentElement.getBoundingClientRect();
-      // -0,5 a 0,5 conforme o projeto está acima ou abaixo do meio da tela
-      const desvio = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      d.style.transform = `translateY(${(-desvio * 60).toFixed(1)}px)`;
+    // Só recalcula quando a página rolou.
+    if (scrollY !== ultimoY) {
+      ultimoY = scrollY;
+      // Primeiro lê todas as posições, depois escreve: ler e escrever
+      // intercalado obriga o navegador a refazer o layout várias vezes.
+      const desvios = desenhos.map((d) => {
+        const r = d.parentElement.getBoundingClientRect();
+        // -0,5 a 0,5 conforme o projeto está acima ou abaixo do meio da tela
+        return (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      });
+      desenhos.forEach((d, i) => {
+        d.style.transform = `translateY(${(-desvios[i] * 60).toFixed(1)}px)`;
+      });
     }
     requestAnimationFrame(quadro);
   };
