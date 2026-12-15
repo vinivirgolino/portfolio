@@ -8,13 +8,29 @@
  * os que não existem lá (Scrum, Kanban...) aparecem só com o texto.
  */
 export const faixa1 = [
-  'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Flutter', 'Dart',
-  'Node.js', 'Express', 'Python', 'C', 'Java',
+  'HTML5',
+  'CSS3',
+  'JavaScript',
+  'TypeScript',
+  'Flutter',
+  'Dart',
+  'Node.js',
+  'Express',
+  'Python',
+  'C',
+  'Java',
 ];
 
 export const faixa2 = [
-  'MySQL', 'MongoDB', 'PostgreSQL', 'Firebase', 'Git', 'GitHub',
-  'Scrum', 'Kanban', 'GitHub Projects',
+  'MySQL',
+  'MongoDB',
+  'PostgreSQL',
+  'Firebase',
+  'Git',
+  'GitHub',
+  'Scrum',
+  'Kanban',
+  'GitHub Projects',
 ];
 
 export const grupos = [

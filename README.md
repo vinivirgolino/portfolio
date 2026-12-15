@@ -19,11 +19,12 @@ duplo clique (`file://`). Use um servidor local:
 index.html              HTML de todas as seções
 cv.pdf                  currículo (botão "Baixar CV")
 _headers                cabeçalhos de segurança do Cloudflare Pages (CSP, HSTS...)
-assets/img/             foto, prints, capa do vídeo da Cavic, máscaras dos vídeos e favicon
+assets/img/             foto, prints, capas dos vídeos, máscaras dos vídeos e favicon
 assets/vid/             vídeos-demo dos apps e gravação do site da Cavic
 css/base.css            cores (variáveis), fontes, reset
 css/layout.css          menu, início, seções, rodapé e celular
 css/components.css      botões, cartões de projeto, marquee, pop-up, animações
+js/preparar.js          roda antes da página aparecer: liga as animações de entrada
 js/main.js              ponto de entrada: chama cada módulo
 js/data/projetos.js     conteúdo dos projetos  <- edite aqui para mudar projetos
 js/data/competencias.js tecnologias do marquee e do "Ver mais"
@@ -39,6 +40,12 @@ js/modules/             cada comportamento num arquivo:
   scroll.js             aparecer ao rolar, rolagem suave e parallax
   util.js               funções pequenas usadas por todos
 ```
+
+## Formatação
+
+O estilo do código fica em `.prettierrc.json`. Para formatar tudo (precisa do
+Node.js), rode `npx prettier@3 --write .`, ou use a extensão **Prettier** do
+VS Code.
 
 ## Publicar (Cloudflare Pages)
 

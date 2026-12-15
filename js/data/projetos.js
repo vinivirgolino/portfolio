@@ -11,8 +11,9 @@
  *   descricao   primeiro parágrafo
  *   detalhes    segundo parágrafo (opcional)
  *   tecnologias nomes que aparecem com ícone (os nomes batem com js/data/icones.js)
- *   imagem      print do site (preenche o quadro)        -> use para sites
- *   videoSite   gravação do site (quadro 16:9, usa imagem como capa)
+ *   imagem      print do site ou capa do vídeo (aparece antes de o vídeo
+ *               carregar e no lugar dele se der erro)
+ *   videoSite   gravação do site (quadro 16:9, usa imagem como capa) -> use para sites
  *   video       vídeo-demo do app + mascara (PNG que recorta o celular) -> use para apps
  *   site        link "Ver site" (opcional)
  *   github      link "Código no GitHub" (opcional)
@@ -39,6 +40,7 @@ export const projetos = [
     descricao:
       'App de investimento simulado em startups universitárias do ecossistema Mescla, com carteira e gráficos de desempenho.',
     tecnologias: ['Flutter', 'Firebase', 'Node.js', 'TypeScript', 'Firebase Functions', 'fl_chart'],
+    imagem: 'assets/img/mesclainvest-poster.jpg',
     video: 'assets/vid/mesclainvest.mp4',
     mascara: 'assets/img/mascara-mesclainvest.png',
     github: 'https://github.com/vinivirgolino/MesclaInvest',
@@ -50,6 +52,7 @@ export const projetos = [
     descricao:
       'Alertas climáticos hiperlocais para pequenos produtores rurais, com dados do Open-Meteo, modo offline por SMS, alertas por voz e notificações push.',
     tecnologias: ['Flutter', 'Node.js', 'Express 5', 'MongoDB', 'Java 21'],
+    imagem: 'assets/img/climalerta-poster.jpg',
     video: 'assets/vid/climalerta.mp4',
     mascara: 'assets/img/mascara-climalerta.png',
     github: 'https://github.com/vinivirgolino/ClimAlerta',

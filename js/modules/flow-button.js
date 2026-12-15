@@ -4,26 +4,46 @@
  * branco tracejado que fica correndo em volta dele.
  *
  * O JS só cria o <svg> com o contorno no tamanho exato de cada botão;
- * a animação em si está no CSS (css/components.css, procure "flow").
+ * a animação em si está no CSS (css/components.css, procure "contorno-animado").
  */
 import { $$, temMouse } from './util.js';
 
-/** Desenha o caminho de uma pílula (retângulo com pontas redondas). */
+/**
+ * Desenha o contorno de uma pílula (retângulo com pontas redondas).
+ * @param {number} largura em px
+ * @param {number} altura em px
+ * @returns {string} <svg> do tamanho pedido
+ */
 function contorno(largura, altura) {
-  const w = largura, h = altura, r = h / 2;
-  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="M${r},0.5 H${w - r} A${r},${r} 0 0 1 ${w - 0.5},${r} V${h - r} A${r},${r} 0 0 1 ${w - r},${h - 0.5} H${r} A${r},${r} 0 0 1 0.5,${h - r} V${r} A${r},${r} 0 0 1 ${r},0.5 Z"/></svg>`;
+  const raio = altura / 2;
+  const direita = largura - raio; // onde começa a ponta da direita
+  const arco = `A${raio},${raio} 0 0 1`;
+  // 0.5 px para dentro: metade da espessura da linha
+  const caminho = [
+    `M${raio},0.5 H${direita}`,
+    `${arco} ${largura - 0.5},${raio} V${altura - raio}`,
+    `${arco} ${direita},${altura - 0.5} H${raio}`,
+    `${arco} 0.5,${altura - raio} V${raio}`,
+    `${arco} ${raio},0.5 Z`,
+  ].join(' ');
+  return `<svg viewBox="0 0 ${largura} ${altura}" preserveAspectRatio="none"><path d="${caminho}"/></svg>`;
 }
 
+/** Põe o contorno animado em todos os .botao. Só faz efeito com mouse. */
 export function iniciarFlowButton() {
-  if (!temMouse) return;
+  if (!temMouse) {
+    return;
+  }
 
-  $$('.btn').forEach((botao) => {
+  $$('.botao').forEach((botao) => {
     const camada = document.createElement('span');
-    camada.className = 'flow';
+    camada.className = 'contorno-animado';
     camada.setAttribute('aria-hidden', 'true');
     botao.appendChild(camada);
 
-    const ajustar = () => { camada.innerHTML = contorno(botao.offsetWidth, botao.offsetHeight); };
+    const ajustar = () => {
+      camada.innerHTML = contorno(botao.offsetWidth, botao.offsetHeight);
+    };
     // Refaz ao passar o mouse, caso o tamanho do botão tenha mudado.
     botao.addEventListener('mouseenter', ajustar);
     ajustar();

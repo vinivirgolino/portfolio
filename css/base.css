@@ -7,23 +7,25 @@
   color-scheme: dark;
 
   /* cores */
-  --bg: #0c1d42;                      /* fundo azul-marinho do site */
-  --card: #11275a;                    /* fundo dos quadros de imagem */
-  --popup: #132c63;                   /* fundo do pop-up "Ver mais" */
-  --ink: #ffffff;                     /* texto principal */
-  --soft: rgba(255, 255, 255, .86);   /* texto de parágrafo */
-  --mute: rgba(255, 255, 255, .66);   /* texto apagado (rótulos) */
-  --line: rgba(255, 255, 255, .2);    /* linhas divisórias */
-  --accent: #ffffff;
-  --warm: #e2643c;                    /* laranja, só em detalhes */
-  --live: #7ee2a8;                    /* verde do "No ar" */
+  --fundo: #0c1d42; /* fundo azul-marinho do site */
+  --fundo-quadro: #11275a; /* fundo dos quadros de imagem */
+  --fundo-popup: #132c63; /* fundo do pop-up "Ver mais" */
+  /* fundo translúcido do menu e do aviso: rgb(var(--azul-escuro) / .6) */
+  --azul-escuro: 9 22 52;
+  --texto: #ffffff; /* texto principal */
+  --texto-suave: rgba(255, 255, 255, 0.86); /* texto de parágrafo */
+  --texto-apagado: rgba(255, 255, 255, 0.66); /* texto apagado (rótulos) */
+  --linha: rgba(255, 255, 255, 0.2); /* linhas divisórias */
+  --destaque: #ffffff;
+  --laranja: #e2643c; /* laranja, só em detalhes */
+  --verde: #7ee2a8; /* verde do "No ar" */
 
   /* fontes */
-  --head: "Inter Tight", Inter, sans-serif;  /* títulos */
-  --body: Inter, system-ui, sans-serif;      /* texto */
+  --fonte-titulo: "Inter Tight", Inter, sans-serif; /* títulos */
+  --fonte-texto: Inter, system-ui, sans-serif; /* texto */
 
   /* curva das animações (começa rápido e freia devagar) */
-  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --curva: cubic-bezier(0.19, 1, 0.22, 1);
 
   /* largura da coluna de rótulos das seções (usada em layout.css) */
   --col-rotulo: clamp(200px, 20vw, 280px);
@@ -44,15 +46,15 @@ html {
 }
 
 /* Quando a rolagem suave do JS está ativa, o CSS não pode suavizar junto. */
-html.smooth {
+html.rolagem-suave {
   scroll-behavior: auto;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.65 var(--body);
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.65 var(--fonte-texto);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -69,51 +71,57 @@ video {
 
 ::selection {
   background: #fff;
-  color: var(--bg);
+  color: var(--fundo);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--destaque);
   outline-offset: 3px;
+}
+
+/* Seções recebem foco pelo JS ao clicar no menu; não são controles,
+   então não precisam do contorno. */
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 /* títulos */
 h1,
 h2,
 h3 {
-  font-family: var(--head);
+  font-family: var(--fonte-titulo);
   font-weight: 500;
   margin: 0;
 }
 
 h1 {
   font-size: clamp(48px, 8vw, 108px);
-  line-height: .95;
-  letter-spacing: -.045em;
-  color: #fff;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: var(--texto);
   max-width: 6.2em;
 }
 
 /* O "V" maiúsculo ficava colado no "i" por causa do letter-spacing apertado. */
-.kv {
-  margin-right: .045em;
+.letra-v {
+  margin-right: 0.045em;
 }
 
 h2 {
   font-size: clamp(32px, 4vw, 48px);
   line-height: 1.08;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   margin-bottom: 28px;
 }
 
 h3 {
   font-size: clamp(26px, 2.6vw, 32px);
-  letter-spacing: -.03em;
+  letter-spacing: -0.03em;
 }
 
 /* canvas dos pontinhos flutuando, fixo atrás de tudo */
-#dots {
+#fundo {
   position: fixed;
   inset: 0;
   width: 100%;

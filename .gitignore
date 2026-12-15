@@ -1,0 +1,19 @@
+# editores
+.vscode/
+.idea/
+*.swp
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# configurações pessoais e segredos
+.claude/settings.local.json
+.env
+.env.*
+
+# ferramentas
+node_modules/
+.wrangler/
+*.log

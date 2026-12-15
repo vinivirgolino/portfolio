@@ -6,263 +6,473 @@
  */
 import { projetos, apelidosDeIcone } from '../data/projetos.js';
 import { desenhos } from './desenhos.js';
-import { $, $$, iconeSvg, menosMovimento, temMouse, densidade } from './util.js';
+import {
+  $,
+  $$,
+  iconeSvg,
+  menosMovimento,
+  temMouse,
+  densidade,
+  ajustarCanvas,
+  aoRedimensionar,
+  LARANJA,
+} from './util.js';
 
 /* ---------- 1. HTML dos projetos ---------- */
 
 const iconeCheck =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
-/** Quadro da direita: vídeo do app (recortado pela máscara) ou print do site. */
-function midia(p) {
-  if (p.video) {
-    return `<div class="media bare">
-      <video class="pv" src="${p.video}" data-mascara="${p.mascara}" autoplay muted loop playsinline
-        preload="metadata" aria-label="Vídeo-demo do app ${p.titulo}"></video>
+// Sem autoplay para quem pediu menos animação no sistema: fica só a capa.
+const autoplay = menosMovimento ? '' : 'autoplay';
+
+/**
+ * Monta o quadro da direita: vídeo do app (recortado pela máscara), gravação
+ * ou print do site, conforme os campos que o projeto tem.
+ * @param {object} projeto item de js/data/projetos.js
+ * @returns {string} HTML
+ */
+function midia(projeto) {
+  if (projeto.video) {
+    return `<div class="midia sem-quadro">
+      <video class="video-app" src="${projeto.video}" poster="${projeto.imagem}" data-mascara="${projeto.mascara}"
+        data-titulo="${projeto.titulo}" ${autoplay} muted loop playsinline preload="metadata"
+        aria-label="Vídeo-demo do app ${projeto.titulo}"></video>
     </div>`;
   }
-  if (p.videoSite) {
-    return `<div class="media wide">
-      <video class="fill" src="${p.videoSite}" poster="${p.imagem}" autoplay muted loop playsinline
-        preload="metadata" aria-label="Vídeo navegando pelo site ${p.titulo}"></video>
+  if (projeto.videoSite) {
+    return `<div class="midia larga">
+      <video class="preencher" src="${projeto.videoSite}" poster="${projeto.imagem}"
+        data-titulo="${projeto.titulo}" ${autoplay} muted loop playsinline preload="metadata"
+        aria-label="Vídeo navegando pelo site ${projeto.titulo}"></video>
     </div>`;
   }
-  return `<div class="media">
-    <img class="fill" src="${p.imagem}" alt="Página inicial do site ${p.titulo}" loading="lazy">
+  return `<div class="midia">
+    <img class="preencher" src="${projeto.imagem}" alt="Página inicial do site ${projeto.titulo}" loading="lazy">
   </div>`;
 }
 
-function cartao(p) {
-  const etiqueta = p.noAr ? `<span class="client">${iconeCheck}Cliente real</span>` : '';
-  const bolinha = p.noAr ? '<i class="live"></i>' : '';
-  const tecnologias = p.tecnologias
+/**
+ * Monta um link do projeto, que abre em outra aba.
+ * @param {string} [url] endereço; sem ele, não há link
+ * @param {string} texto
+ * @returns {string} HTML, ou '' se não houver endereço
+ */
+function link(url, texto) {
+  if (!url) {
+    return '';
+  }
+  return `<a class="link-projeto" href="${url}" target="_blank" rel="noopener">${texto}</a>`;
+}
+
+/**
+ * Monta o cartão completo de um projeto: desenho, mídia, textos e links.
+ * @param {object} projeto item de js/data/projetos.js
+ * @returns {string} HTML
+ */
+function cartao(projeto) {
+  const etiqueta = projeto.noAr
+    ? `<span class="cliente-real">${iconeCheck}Cliente real</span>`
+    : '';
+  const bolinha = projeto.noAr ? '<i class="no-ar"></i>' : '';
+  const tecnologias = projeto.tecnologias
     .map((nome) => `<li>${iconeSvg(apelidosDeIcone[nome] || nome)}${nome}</li>`)
     .join('');
-  const linkSite = p.site
-    ? `<a class="more" href="${p.site}" target="_blank" rel="noopener">Ver site →</a>`
-    : '';
-  const linkGithub = p.github
-    ? `<a class="more" href="${p.github}" target="_blank" rel="noopener">Código no GitHub →</a>`
-    : '';
 
-  return `<article class="proj rv">
-    <div class="pline" aria-hidden="true"><span>${p.titulo}</span></div>
-    <div class="glyph" data-desenho="${p.desenho}" aria-hidden="true"><canvas data-desenho="${p.desenho}"></canvas></div>
-    ${midia(p)}
+  return `<article class="projeto revelar">
+    <div class="projeto-linha" aria-hidden="true"><span>${projeto.titulo}</span></div>
+    <div class="desenho" data-desenho="${projeto.desenho}" aria-hidden="true"><canvas data-desenho="${projeto.desenho}"></canvas></div>
+    ${midia(projeto)}
     <div>
-      <h3><span class="tt">${p.titulo}</span>${etiqueta}</h3>
-      <p class="meta">${bolinha}${p.resumo}</p>
-      <p>${p.descricao}</p>
-      ${p.detalhes ? `<p>${p.detalhes}</p>` : ''}
-      <div class="tech"><ul>${tecnologias}</ul></div>
-      <div class="links">
-        ${linkSite}
-        ${linkGithub}
+      <h3><span class="projeto-titulo">${projeto.titulo}</span>${etiqueta}</h3>
+      <p class="projeto-resumo">${bolinha}${projeto.resumo}</p>
+      <p>${projeto.descricao}</p>
+      ${projeto.detalhes ? `<p>${projeto.detalhes}</p>` : ''}
+      <div class="tecnologias"><ul>${tecnologias}</ul></div>
+      <div class="projeto-links">
+        ${link(projeto.site, 'Ver site →')}
+        ${link(projeto.github, 'Código no GitHub →')}
       </div>
     </div>
   </article>`;
 }
 
+/** Coloca na página todos os projetos de js/data/projetos.js e liga os vídeos. */
 export function montarProjetos() {
-  $('#projects').innerHTML = projetos.map(cartao).join('');
+  $('#lista-projetos').innerHTML = projetos.map(cartao).join('');
 
   // A máscara do vídeo é aplicada pelo JS (e não com style="" no HTML)
   // porque a CSP do site (_headers) bloqueia estilos escritos no HTML.
-  $$('video[data-mascara]').forEach((v) => {
-    const url = `url("${v.dataset.mascara}")`;
-    v.style.webkitMaskImage = url;
-    v.style.maskImage = url;
+  $$('video[data-mascara]').forEach((video) => {
+    const url = `url("${video.dataset.mascara}")`;
+    video.style.webkitMaskImage = url;
+    video.style.maskImage = url;
   });
 
   iniciarVideos();
 }
 
 /*
- * Vídeos em loop sem som, tocando sozinhos.
- * No iPhone, vídeo criado por innerHTML às vezes não toca sozinho e mostra o
- * botão de play. Por isso o JS liga "mudo" e "inline" de novo, dá play quando
- * o vídeo aparece na tela (e pausa fora dela, para economizar bateria) e, se o
- * sistema bloquear (ex.: modo de economia de energia), tenta de novo no
- * primeiro toque da pessoa na página.
+ * Vídeos em loop sem som: tocam quando aparecem na tela e pausam fora dela,
+ * para economizar bateria. Quem pediu menos animação no sistema vê só a capa.
+ * No iPhone, vídeo criado por innerHTML às vezes não toca sozinho. Por isso o
+ * JS liga "mudo" e "inline" de novo e, se o sistema bloquear (ex.: modo de
+ * economia de energia), tenta outra vez no primeiro toque da pessoa na página.
  */
-function iniciarVideos() {
-  const videos = $$('#projects video');
-  const tocar = (v) => v.play().catch(() => {});
+const PARTE_VISIVEL = 0.15; // fração do vídeo na tela para ele tocar
 
-  videos.forEach((v) => {
-    v.muted = true;
-    v.defaultMuted = true;
-    v.playsInline = true;
-    v.loop = true;
-    v.setAttribute('playsinline', '');
-    v.setAttribute('webkit-playsinline', '');
-  });
+/**
+ * Toca os vídeos que estão na tela e pausa os outros.
+ * @param {HTMLVideoElement[]} videos
+ */
+function observarVideos(videos) {
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          tocar(entrada.target);
+        } else {
+          entrada.target.pause();
+        }
+      });
+    },
+    { threshold: PARTE_VISIVEL },
+  );
+  videos.forEach((video) => observador.observe(video));
+}
 
-  const observador = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => {
-      if (e.isIntersecting) tocar(e.target);
-      else e.target.pause();
-    });
-  }, { threshold: 0.15 });
-  videos.forEach((v) => observador.observe(v));
-
+/**
+ * No primeiro toque ou clique na página, toca os vídeos visíveis que o
+ * sistema tinha bloqueado.
+ * @param {HTMLVideoElement[]} videos
+ */
+function destravarNoPrimeiroToque(videos) {
   const destravar = () => {
-    videos.forEach((v) => {
-      const r = v.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) tocar(v);
+    videos.forEach((video) => {
+      const caixa = video.getBoundingClientRect();
+      if (caixa.bottom > 0 && caixa.top < innerHeight) {
+        tocar(video);
+      }
     });
   };
   addEventListener('touchstart', destravar, { once: true, passive: true });
   addEventListener('click', destravar, { once: true });
 }
 
+/** Prepara e liga todos os vídeos dos projetos. */
+function iniciarVideos() {
+  const videos = $$('#lista-projetos video');
+  videos.forEach((video) => {
+    prepararVideo(video);
+    video.addEventListener('error', () => trocarPelaCapa(video), { once: true });
+  });
+  if (!menosMovimento) {
+    observarVideos(videos);
+    destravarNoPrimeiroToque(videos);
+  }
+}
+
+/**
+ * Deixa o vídeo mudo e "inline", condições para tocar sozinho no iPhone.
+ * @param {HTMLVideoElement} video
+ */
+function prepararVideo(video) {
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.setAttribute('webkit-playsinline', '');
+}
+
+/**
+ * Tenta tocar o vídeo. Bloqueios do sistema são ignorados.
+ * @param {HTMLVideoElement} video
+ */
+function tocar(video) {
+  video.play().catch((erro) => {
+    // NotAllowedError (sistema bloqueou) e AbortError (pausou antes de começar)
+    // são esperados; arquivo com defeito é tratado no evento "error" do vídeo.
+    const esperados = ['NotAllowedError', 'AbortError', 'NotSupportedError'];
+    if (!esperados.includes(erro.name)) {
+      console.warn('Vídeo não tocou:', video.src, erro);
+    }
+  });
+}
+
+/**
+ * Troca um vídeo que não carregou pela capa dele.
+ * @param {HTMLVideoElement} video
+ */
+function trocarPelaCapa(video) {
+  const capa = document.createElement('img');
+  capa.src = video.poster;
+  capa.alt = `Tela de ${video.dataset.titulo}`;
+  capa.className = video.className;
+  capa.style.cssText = video.style.cssText; // mantém a máscara do celular
+  video.replaceWith(capa);
+}
+
 /* ---------- 2. desenhos de partículas ---------- */
 
-// Gerador de números "aleatórios" com semente fixa: o desenho sai
-// sempre igual a cada carregamento.
-let semente = 11;
+const SEMENTE = 11;
+const PASSO = 2.6; // px entre os pontos da grade
+const CHANCE_LARANJA = 0.0025;
+const MARGEM_VISIVEL = '40px'; // começa a animar um pouco antes de aparecer
+const LONGE = -999; // posição do mouse antes de ele se mexer
+
+// física das partículas
+const RAIO_MOUSE = 38; // px em que as partículas fogem do mouse
+const MOLA = 0.035; // força que puxa até a casa
+const ATRITO = 0.84;
+const FORCA_FUGA = 2.2;
+const RESPIRACAO = 1.4; // px
+
+let semente = SEMENTE;
+
+/**
+ * Próximo número "aleatório" de uma sequência fixa (gerador de Lehmer):
+ * com a mesma semente, o desenho sai sempre igual.
+ * @returns {number} entre 0 e 1
+ */
 const aleatorio = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
 
-const RAIO_MOUSE = 38; // área (em px) em que as partículas fogem do mouse
+/**
+ * Um desenho pontilhado da página.
+ * @typedef {object} Quadro
+ * @property {HTMLCanvasElement} canvas
+ * @property {CanvasRenderingContext2D} [ctx] existe depois de prepararQuadro
+ * @property {(x: number, y: number) => number} desenho função de js/modules/desenhos.js
+ * @property {number} [largura] em px
+ * @property {number} [altura] em px
+ * @property {boolean} visivel está na tela
+ * @property {boolean} novo ainda não apareceu na tela
+ * @property {object[]} pontos criados por criarPonto
+ * @property {number} mouseX posição do mouse dentro do canvas, em px
+ * @property {number} mouseY
+ */
+
+/** @type {Quadro[]} */
 let quadros = [];
 
-/** Calcula as partículas de um desenho de acordo com o tamanho do canvas. */
-function prepararQuadro(q) {
-  const cv = q.canvas;
-  const W = cv.clientWidth, H = cv.clientHeight;
-  if (!W || !H) return;
-  const dpr = densidade();
-  cv.width = W * dpr;
-  cv.height = H * dpr;
-  q.ctx = cv.getContext('2d');
-  q.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  q.W = W;
-  q.H = H;
+/**
+ * Escolhe a cor de um ponto: azul-claro a branco conforme o brilho e,
+ * raramente, laranja.
+ * @param {number} brilho de 0 a 1
+ * @returns {string} cor CSS
+ */
+function corDoPonto(brilho) {
+  if (aleatorio() < CHANCE_LARANJA) {
+    return LARANJA;
+  }
+  const intensidade = Math.min(1, brilho * 1.15);
+  return `rgb(${Math.round(70 + intensidade * 185)},${Math.round(140 + intensidade * 115)},${Math.round(205 + intensidade * 50)})`;
+}
 
-  const passo = 2.6;
-  const escala = Math.min(W, H) / 2;
-  semente = 11;
+/**
+ * Cria um ponto que mora em (casaX, casaY) e começa espalhado perto do centro.
+ * @param {number} casaX posição final, em px
+ * @param {number} casaY posição final, em px
+ * @param {number} brilho de 0 a 1; define tamanho e cor
+ * @param {number} largura largura do canvas, em px
+ * @param {number} altura altura do canvas, em px
+ * @returns {object} casa, posição (x, y), velocidade (vx, vy), raio, cor e
+ *   fase e vel da "respiração"
+ */
+function criarPonto(casaX, casaY, brilho, largura, altura) {
+  const angulo = aleatorio() * Math.PI * 2;
+  const distancia = 40 + aleatorio() * 90;
+  return {
+    casaX,
+    casaY,
+    x: largura / 2 + Math.cos(angulo) * distancia,
+    y: altura / 2 + Math.sin(angulo) * distancia,
+    vx: 0,
+    vy: 0,
+    raio: (0.45 + brilho * 0.75) * PASSO * 0.5 * (0.7 + aleatorio() * 0.5),
+    fase: aleatorio() * Math.PI * 2,
+    vel: 0.6 + aleatorio() * 0.8,
+    cor: corDoPonto(brilho),
+  };
+}
+
+/**
+ * Percorre o canvas numa grade e cria um ponto onde o desenho tem brilho.
+ * @param {(x: number, y: number) => number} desenho função de js/modules/desenhos.js
+ * @param {number} largura largura do canvas, em px
+ * @param {number} altura altura do canvas, em px
+ * @returns {object[]} pontos feitos por criarPonto
+ */
+function criarPontos(desenho, largura, altura) {
+  const escala = Math.min(largura, altura) / 2;
   const pontos = [];
-
-  // Percorre o canvas numa grade e guarda um ponto onde o desenho tem brilho.
-  for (let y = 0; y < H; y += passo) {
-    for (let x = 0; x < W; x += passo) {
-      const jx = x + (aleatorio() - 0.5) * passo;
-      const jy = y + (aleatorio() - 0.5) * passo;
-      const brilho = q.desenho((jx - W / 2) / escala, -(jy - H / 2) / escala);
-      if (brilho < 0) continue;
-
-      const b = Math.min(1, brilho * 1.15);
-      const angulo = aleatorio() * Math.PI * 2;
-      const dist = 40 + aleatorio() * 90;
-      pontos.push({
-        casaX: jx, // posição final ("casa") do ponto
-        casaY: jy,
-        x: W / 2 + Math.cos(angulo) * dist, // começa espalhado perto do centro
-        y: H / 2 + Math.sin(angulo) * dist,
-        vx: 0,
-        vy: 0,
-        r: (0.45 + brilho * 0.75) * passo * 0.5 * (0.7 + aleatorio() * 0.5),
-        fase: aleatorio() * Math.PI * 2,
-        vel: 0.6 + aleatorio() * 0.8,
-        // azul-claro a branco conforme o brilho; raramente um ponto laranja
-        cor: aleatorio() < 0.0025
-          ? '#e2643c'
-          : `rgb(${Math.round(70 + b * 185)},${Math.round(140 + b * 115)},${Math.round(205 + b * 50)})`,
-      });
+  semente = SEMENTE;
+  for (let y = 0; y < altura; y += PASSO) {
+    for (let x = 0; x < largura; x += PASSO) {
+      const casaX = x + (aleatorio() - 0.5) * PASSO;
+      const casaY = y + (aleatorio() - 0.5) * PASSO;
+      const brilho = desenho((casaX - largura / 2) / escala, -(casaY - altura / 2) / escala);
+      if (brilho >= 0) {
+        pontos.push(criarPonto(casaX, casaY, brilho, largura, altura));
+      }
     }
   }
+  return pontos;
+}
+
+/**
+ * Ajusta um quadro ao tamanho atual do canvas e recria os pontos.
+ * Não faz nada se o canvas estiver escondido (celular).
+ * @param {Quadro} quadro
+ */
+function prepararQuadro(quadro) {
+  const { clientWidth: largura, clientHeight: altura } = quadro.canvas;
+  if (!largura || !altura) {
+    return;
+  }
+  quadro.ctx = ajustarCanvas(quadro.canvas, largura, altura, densidade());
+  quadro.largura = largura;
+  quadro.altura = altura;
+  quadro.pontos = criarPontos(quadro.desenho, largura, altura);
+
   // Se o desenho já tinha aparecido (ex.: redimensionou a janela), não remonta.
-  if (!q.novo) pontos.forEach((p) => { p.x = p.casaX; p.y = p.casaY; });
-  q.pontos = pontos;
-  if (menosMovimento) pintar(q);
+  if (!quadro.novo) {
+    quadro.pontos.forEach((ponto) => {
+      ponto.x = ponto.casaX;
+      ponto.y = ponto.casaY;
+    });
+  }
+  if (menosMovimento) {
+    pintar(quadro);
+  }
 }
 
-function pintar(q) {
-  const c = q.ctx;
-  if (!c) return;
-  c.clearRect(0, 0, q.W, q.H);
+/**
+ * Desenha os pontos do quadro onde eles estão agora (ou já na casa, para
+ * quem pediu menos animação).
+ * @param {Quadro} quadro
+ */
+function pintar(quadro) {
+  const ctx = quadro.ctx;
+  if (!ctx) {
+    return;
+  }
+  ctx.clearRect(0, 0, quadro.largura, quadro.altura);
   let ultimaCor = '';
-  for (const p of q.pontos) {
-    if (p.cor !== ultimaCor) c.fillStyle = ultimaCor = p.cor;
-    c.beginPath();
-    c.arc(menosMovimento ? p.casaX : p.x, menosMovimento ? p.casaY : p.y, p.r, 0, Math.PI * 2);
-    c.fill();
-  }
-}
-
-/** Um passo da física: mola até a casa + "respiração" + fuga do mouse. */
-function animar(q, t) {
-  for (const p of q.pontos) {
-    const alvoX = p.casaX + Math.sin((t / 1100) * p.vel + p.fase) * 1.4;
-    const alvoY = p.casaY + Math.cos((t / 1300) * p.vel + p.fase) * 1.4;
-    p.vx += (alvoX - p.x) * 0.035;
-    p.vy += (alvoY - p.y) * 0.035;
-
-    const dx = p.x - q.mouseX, dy = p.y - q.mouseY, d = Math.hypot(dx, dy);
-    if (d < RAIO_MOUSE && d > 0) {
-      const forca = (1 - d / RAIO_MOUSE) * 2.2;
-      p.vx += (dx / d) * forca;
-      p.vy += (dy / d) * forca;
+  for (const ponto of quadro.pontos) {
+    if (ponto.cor !== ultimaCor) {
+      ctx.fillStyle = ultimaCor = ponto.cor;
     }
-    p.vx *= 0.84; // atrito
-    p.vy *= 0.84;
-    p.x += p.vx;
-    p.y += p.vy;
+    ctx.beginPath();
+    ctx.arc(
+      menosMovimento ? ponto.casaX : ponto.x,
+      menosMovimento ? ponto.casaY : ponto.y,
+      ponto.raio,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
   }
-  pintar(q);
 }
 
+/**
+ * Um passo da física (mola até a casa + "respiração" + fuga do mouse),
+ * seguido do desenho.
+ * @param {Quadro} quadro
+ * @param {number} tempo momento do quadro, em ms
+ */
+function animar(quadro, tempo) {
+  for (const ponto of quadro.pontos) {
+    const alvoX = ponto.casaX + Math.sin((tempo / 1100) * ponto.vel + ponto.fase) * RESPIRACAO;
+    const alvoY = ponto.casaY + Math.cos((tempo / 1300) * ponto.vel + ponto.fase) * RESPIRACAO;
+    ponto.vx += (alvoX - ponto.x) * MOLA;
+    ponto.vy += (alvoY - ponto.y) * MOLA;
+
+    const dx = ponto.x - quadro.mouseX;
+    const dy = ponto.y - quadro.mouseY;
+    const distancia = Math.hypot(dx, dy);
+    if (distancia < RAIO_MOUSE && distancia > 0) {
+      const forca = (1 - distancia / RAIO_MOUSE) * FORCA_FUGA;
+      ponto.vx += (dx / distancia) * forca;
+      ponto.vy += (dy / distancia) * forca;
+    }
+    ponto.vx *= ATRITO;
+    ponto.vy *= ATRITO;
+    ponto.x += ponto.vx;
+    ponto.y += ponto.vy;
+  }
+  pintar(quadro);
+}
+
+/** Marca quais desenhos estão na tela: só esses são animados. */
+function observarDesenhos() {
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      entradas.forEach((entrada) => {
+        const quadro = quadros.find((item) => item.canvas === entrada.target);
+        quadro.visivel = entrada.isIntersecting;
+        if (quadro.visivel) {
+          quadro.novo = false;
+        }
+      });
+    },
+    { rootMargin: MARGEM_VISIVEL },
+  );
+  quadros.forEach((quadro) => observador.observe(quadro.canvas));
+}
+
+/** Guarda a posição do mouse em cada desenho visível. */
+function seguirMouse() {
+  addEventListener(
+    'pointermove',
+    (evento) => {
+      const visiveis = quadros.filter((quadro) => quadro.visivel);
+      for (const quadro of visiveis) {
+        const caixa = quadro.canvas.getBoundingClientRect();
+        quadro.mouseX = evento.clientX - caixa.left;
+        quadro.mouseY = evento.clientY - caixa.top;
+      }
+    },
+    { passive: true },
+  );
+}
+
+/**
+ * Anima os desenhos visíveis e pede o próximo quadro.
+ * @param {number} tempo momento do quadro, em ms
+ */
+function animarDesenhos(tempo) {
+  for (const quadro of quadros) {
+    if (quadro.visivel) {
+      animar(quadro, tempo);
+    }
+  }
+  requestAnimationFrame(animarDesenhos);
+}
+
+/** Liga os desenhos pontilhados. Chame depois de montarProjetos. */
 export function iniciarDesenhos() {
-  quadros = $$('.glyph canvas').map((canvas) => ({
+  quadros = $$('.desenho canvas').map((canvas) => ({
     canvas,
     desenho: desenhos[canvas.dataset.desenho],
     visivel: false,
     novo: true, // ainda não apareceu na tela
     pontos: [],
-    mouseX: -999,
-    mouseY: -999,
+    mouseX: LONGE,
+    mouseY: LONGE,
   }));
-
-  // Só anima os desenhos que estão visíveis na tela.
-  const observador = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => {
-      const q = quadros.find((k) => k.canvas === e.target);
-      q.visivel = e.isIntersecting;
-      if (q.visivel) q.novo = false;
-    });
-  }, { rootMargin: '40px' });
-  quadros.forEach((q) => observador.observe(q.canvas));
-
-  if (temMouse) {
-    addEventListener('pointermove', (e) => {
-      for (const q of quadros) {
-        if (!q.visivel) continue;
-        const r = q.canvas.getBoundingClientRect();
-        q.mouseX = e.clientX - r.left;
-        q.mouseY = e.clientY - r.top;
-      }
-    }, { passive: true });
-  }
-
   const preparar = () => quadros.forEach(prepararQuadro);
+
+  observarDesenhos();
+  if (temMouse) {
+    seguirMouse();
+  }
   preparar();
   document.fonts.ready.then(preparar);
-
-  // Ao redimensionar a largura, recalcula (com um pequeno atraso).
-  let espera, larguraAnterior = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === larguraAnterior) return;
-    larguraAnterior = innerWidth;
-    clearTimeout(espera);
-    espera = setTimeout(preparar, 200);
+  aoRedimensionar((mudouLargura) => {
+    if (mudouLargura) {
+      preparar();
+    }
   });
-
   if (!menosMovimento) {
-    const loop = (t) => {
-      for (const q of quadros) if (q.visivel) animar(q, t);
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
+    requestAnimationFrame(animarDesenhos);
   }
 }
