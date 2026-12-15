@@ -41,12 +41,6 @@ js/modules/             cada comportamento num arquivo:
   util.js               funções pequenas usadas por todos
 ```
 
-## Formatação
-
-O estilo do código fica em `.prettierrc.json`. Para formatar tudo (precisa do
-Node.js), rode `npx prettier@3 --write .`, ou use a extensão **Prettier** do
-VS Code.
-
 ## Publicar (Cloudflare Pages)
 
 Workers & Pages → Create → Pages → conectar ao GitHub → escolher este
