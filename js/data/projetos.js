@@ -15,7 +15,7 @@
  *   videoSite   gravação do site (quadro 16:9, usa imagem como capa)
  *   video       vídeo-demo do app + mascara (PNG que recorta o celular) -> use para apps
  *   site        link "Ver site" (opcional)
- *   github      link "Código no GitHub"
+ *   github      link "Código no GitHub" (opcional)
  */
 export const projetos = [
   {
@@ -31,7 +31,6 @@ export const projetos = [
     imagem: 'assets/img/cavic-poster.jpg',
     videoSite: 'assets/vid/cavic.mp4',
     site: 'https://cavicbordados.com.br/',
-    github: 'https://github.com/vinivirgolino/cavic-bordados',
   },
   {
     titulo: 'MesclaInvest',
@@ -54,16 +53,6 @@ export const projetos = [
     video: 'assets/vid/climalerta.mp4',
     mascara: 'assets/img/mascara-climalerta.png',
     github: 'https://github.com/vinivirgolino/ClimAlerta',
-  },
-  {
-    titulo: 'NotaDez',
-    resumo: '2025 · Sistema web',
-    desenho: 'planilha',
-    descricao:
-      'Sistema web full-stack de gestão de notas, com importação e exportação de planilhas CSV.',
-    tecnologias: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Node.js', 'Express 5', 'PostgreSQL'],
-    imagem: 'assets/img/notadez.jpg',
-    github: 'https://github.com/vinivirgolino/NotaDez',
   },
 ];
 

@@ -452,7 +452,6 @@ section {
 .glyph[data-desenho="bastidor"] { translate: -12.9% -50%; }
 .glyph[data-desenho="grafico"]  { translate: -13.9% -50%; }
 .glyph[data-desenho="nuvem"]    { translate: -20.4% -50%; }
-.glyph[data-desenho="planilha"] { translate: -22.1% -50%; }
 
 .glyph canvas {
   width: 100%;

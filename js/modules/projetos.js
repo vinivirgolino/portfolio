@@ -41,6 +41,9 @@ function cartao(p) {
   const linkSite = p.site
     ? `<a class="more" href="${p.site}" target="_blank" rel="noopener">Ver site →</a>`
     : '';
+  const linkGithub = p.github
+    ? `<a class="more" href="${p.github}" target="_blank" rel="noopener">Código no GitHub →</a>`
+    : '';
 
   return `<article class="proj rv">
     <div class="pline" aria-hidden="true"><span>${p.titulo}</span></div>
@@ -54,7 +57,7 @@ function cartao(p) {
       <div class="tech"><ul>${tecnologias}</ul></div>
       <div class="links">
         ${linkSite}
-        <a class="more" href="${p.github}" target="_blank" rel="noopener">Código no GitHub →</a>
+        ${linkGithub}
       </div>
     </div>
   </article>`;

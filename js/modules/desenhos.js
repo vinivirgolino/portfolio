@@ -120,10 +120,6 @@ const formaNuvem = (x, y) => Math.min(
 const contornoNuvem = tubo(formaNuvem, 0.065);
 const raio = [[0.12, 0.06], [-0.22, -0.34], [-0.03, -0.34], [-0.16, -0.84], [0.3, -0.2], [0.1, -0.2], [0.28, 0.06]];
 
-// NotaDez: planilha com linhas e um check
-const folha = tubo((x, y) => retangulo(x, y, 0, 0, 0.48, 0.66, 0.07), 0.065);
-const check = tubo((x, y) => linha(x, y, [[-0.24, -0.3], [-0.07, -0.46], [0.26, -0.12]]), 0.06);
-
 /* ---------- os desenhos ---------- */
 
 export const desenhos = {
@@ -166,21 +162,6 @@ export const desenhos = {
     if (dentroDoPoligono(x, y, raio)) return grade(x, y, 0.05);
     if (formaNuvem(x, y) < -0.11) {
       return Math.abs(((x * 1.4 + y + 4) / 0.16) % 1 - 0.5) < 0.14 ? 0.4 + 0.3 * (1 - Math.hypot(x, y)) : -1;
-    }
-    return -1;
-  },
-
-  /** NotaDez: planilha com linhas e um check. */
-  planilha(x, y) {
-    let v = check(x, y);
-    if (v >= 0) return v;
-    v = folha(x, y);
-    if (v >= 0) return v;
-    if (x > -0.36 && x < 0.36 && y > 0 && y < 0.52) {
-      const linhaPar = Math.floor((y + 2) / 0.13) % 2 === 0;
-      const primeiraColuna = x < -0.1;
-      const naLinha = Math.abs(((y + 2) / 0.13) % 1 - 0.5) < 0.33;
-      return naLinha && (primeiraColuna || linhaPar) ? grade(x, y, 0.065) : -1;
     }
     return -1;
   },
