@@ -1,0 +1,535 @@
+/*
+ * layout.css: estrutura da página (menu, início, seções, rodapé)
+ * e as adaptações para celular.
+ */
+
+/* largura máxima do conteúdo das seções */
+.wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(24px, 4vw, 64px);
+}
+
+.top,
+main,
+footer {
+  position: relative;
+  z-index: 1; /* acima do fundo de pontinhos */
+}
+
+/* ========== menu do topo (pílula flutuante) ========== */
+
+.dock {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(9, 22, 52, .6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+
+.dock a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: rgba(238, 243, 250, .72);
+  white-space: nowrap;
+  transition: color .5s var(--ease), background .5s var(--ease);
+}
+
+.dock a:hover,
+.dock a.on {
+  color: #fff;
+}
+
+/* destaque que desliza até a seção ativa (posição definida em js/modules/navbar.js) */
+.ind {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 0;
+  height: 42px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .15);
+  transition: left .6s var(--ease), top .6s var(--ease), width .6s var(--ease), height .6s var(--ease);
+  pointer-events: none;
+}
+
+/* ícones só aparecem no modo lateral */
+.dock .ic {
+  display: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== modo lateral (só computador): ao passar do início, a pílula
+   vai para a direita, fica vertical e mostra ícones ===== */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .dock.side {
+    top: 50%;
+    left: auto;
+    right: 16px;
+    translate: 0 -50%;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dock.side a {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .dock.side .ic { display: block; }
+  .dock.side .tx { display: none; }
+
+  /* nome da seção ao passar o mouse (à esquerda do ícone) */
+  .dock.side a::after {
+    content: attr(data-nome);
+    position: absolute;
+    right: calc(100% + 14px);
+    top: 50%;
+    translate: 6px -50%;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(9, 22, 52, .92);
+    border: 1px solid rgba(255, 255, 255, .14);
+    color: #fff;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, translate .25s ease;
+  }
+
+  .dock.side a:hover::after,
+  .dock.side a:focus-visible::after {
+    opacity: 1;
+    translate: 0 -50%;
+  }
+
+  /* durante a troca de formato: a caixa anima e o conteúdo some e volta */
+  .dock.morphing { overflow: hidden; }
+  .dock.morphing a { opacity: 0; }
+  .dock a { transition: color .5s var(--ease), opacity .3s ease; }
+
+  /* espaço à direita para a barra lateral não cobrir o conteúdo em notebooks */
+  /* (o rodapé fica de fora: o texto dele é centralizado e não encosta na barra) */
+  main .wrap {
+    padding-right: max(clamp(24px, 4vw, 64px), 92px);
+  }
+}
+
+@media (max-width: 560px) {
+  .dock {
+    max-width: calc(100% - 24px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 5px;
+  }
+
+  .dock a {
+    padding: 0 10px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  .ind {
+    top: 5px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dock a {
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+}
+
+/* ========== início ========== */
+
+.top {
+  overflow: hidden;
+}
+
+.top .in {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1080px; /* o início é mais estreito e centralizado */
+  margin: 0 auto;
+  padding: 120px 24px clamp(48px, 7vw, 88px);
+}
+
+.hello {
+  font-size: 18px;
+  color: var(--soft);
+  margin: 0 0 6px;
+}
+
+.intro {
+  max-width: 500px;
+  margin: 22px 0 18px;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+/* linha "Contato  vinivirgolino@gmail.com" */
+.hmail {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 15px;
+  margin: 0 0 24px;
+}
+
+.hmail span {
+  color: var(--mute);
+}
+
+.hmail b {
+  font-weight: 500;
+  color: #fff;
+  border-bottom: 1px solid transparent;
+  transition: border-color .5s var(--ease);
+}
+
+.hmail:hover b {
+  border-color: #fff;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* "Aberto a oportunidades · Campinas, SP" */
+.where {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.where i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warm);
+  margin-right: 8px;
+}
+
+/* palco das partículas (no celular fica abaixo do texto) */
+.stage {
+  position: relative;
+  height: clamp(280px, 34vw, 400px);
+  margin: clamp(16px, 3vw, 36px) auto 0;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+}
+
+/* botões Web / Mobile / Back-end e dados */
+.morph {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.morph button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 10px;
+  border-bottom: 1px solid transparent;
+  transition: color .5s var(--ease), border-color .5s var(--ease);
+}
+
+.morph button:hover,
+.morph button.on {
+  color: #fff;
+}
+
+.morph button.on {
+  border-color: #fff;
+}
+
+/* Computador: o início ocupa a tela, o texto fica à esquerda e as
+   partículas ocupam o fundo do bloco (desenhadas à direita pelo JS). */
+@media (min-width: 760px) {
+  .top {
+    min-height: min(100svh, 900px);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .top .in {
+    position: static;
+  }
+
+  .top .in > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .top .in > .stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+    z-index: 0;
+  }
+
+  /* left/top desta barra são definidos em js/modules/particulas.js */
+  .top .in > .morph {
+    position: absolute;
+    z-index: 2;
+    translate: -50% 0;
+    width: max-content;
+    margin: 0;
+  }
+}
+
+/* ========== seções (rótulo à esquerda, conteúdo à direita) ========== */
+
+section {
+  padding: clamp(72px, 9vw, 120px) 0 0;
+}
+
+.sec {
+  display: grid;
+  grid-template-columns: var(--col-rotulo) minmax(0, 1fr);
+  gap: var(--gap-rotulo);
+}
+
+.label {
+  font-size: 14px;
+  color: var(--mute);
+  padding-top: 10px;
+}
+
+@media (max-width: 760px) {
+  .sec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* Sobre */
+.about p {
+  font-size: clamp(18px, 1.7vw, 21px);
+  line-height: 1.6;
+  color: var(--soft);
+  margin: 0 0 18px;
+  max-width: 680px;
+}
+
+.about p b {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.facts b {
+  color: var(--ink);
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+/* Projetos: mídia à esquerda, texto à direita */
+.proj {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+
+.proj:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* desenho pontilhado: fica na coluna vazia do rótulo, ao lado do projeto */
+.glyph {
+  position: absolute;
+  left: calc(-1 * (var(--col-rotulo) + var(--gap-rotulo)));
+  top: 50%;
+  translate: 0 -50%;
+  width: var(--col-rotulo);
+  aspect-ratio: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.glyph canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* nome do projeto na linha divisória (só aparece no celular) */
+.pline {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .glyph {
+    display: none;
+  }
+
+  .proj {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+    padding-top: 28px;
+    gap: 20px;
+  }
+
+  .pline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--head);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -.02em;
+    color: #fff;
+    margin-bottom: -2px;
+  }
+
+  .pline::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* o título grande some (já aparece na linha), mas "Cliente real" fica */
+  .proj h3 .tt {
+    display: none;
+  }
+
+  .proj h3:not(:has(.client)) {
+    display: none;
+  }
+
+  .proj h3 .client {
+    margin-left: 0;
+    vertical-align: 0;
+  }
+}
+
+/* Competências */
+.skl {
+  position: relative;
+  z-index: 5; /* o pop-up abre por cima do marquee */
+  align-self: start;
+}
+
+/* Contato */
+.contact {
+  padding-bottom: clamp(72px, 9vw, 120px);
+}
+
+.contact p {
+  color: var(--soft);
+  max-width: 560px;
+  margin: 0 0 24px;
+  font-size: 18px;
+}
+
+/* No computador, duas colunas: texto à esquerda, e-mail e botões à direita
+   (alinhados embaixo, na altura do fim do texto). No celular, tudo empilhado. */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px clamp(32px, 5vw, 80px);
+  align-items: end;
+}
+
+.contact-grid .contact-acoes .mail {
+  margin-bottom: 24px;
+}
+
+.contact-grid p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1000px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mail {
+  display: inline-block;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: clamp(24px, 3.4vw, 40px);
+  letter-spacing: -.03em;
+  color: #fff;
+  border-bottom: 2px solid rgba(255, 255, 255, .6);
+  margin-bottom: 32px;
+}
+
+/* ========== rodapé ========== */
+
+/* só o "© 2026 Vinicius Virgolino", centralizado.
+   Fonte 14px com padding 23px: mesma altura de antes (13px + 24px). */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 23px 0;
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+}

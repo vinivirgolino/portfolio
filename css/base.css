@@ -1,0 +1,134 @@
+/*
+ * base.css: cores, fontes, reset e regras que valem para a página toda.
+ * Para mudar a cor do site, mexa nas variáveis do :root.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* cores */
+  --bg: #0c1d42;                      /* fundo azul-marinho do site */
+  --card: #11275a;                    /* fundo dos quadros de imagem */
+  --popup: #132c63;                   /* fundo do pop-up "Ver mais" */
+  --ink: #ffffff;                     /* texto principal */
+  --soft: rgba(255, 255, 255, .86);   /* texto de parágrafo */
+  --mute: rgba(255, 255, 255, .66);   /* texto apagado (rótulos) */
+  --line: rgba(255, 255, 255, .2);    /* linhas divisórias */
+  --accent: #ffffff;
+  --warm: #e2643c;                    /* laranja, só em detalhes */
+  --live: #7ee2a8;                    /* verde do "No ar" */
+
+  /* fontes */
+  --head: "Inter Tight", Inter, sans-serif;  /* títulos */
+  --body: Inter, system-ui, sans-serif;      /* texto */
+
+  /* curva das animações (começa rápido e freia devagar) */
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* largura da coluna de rótulos das seções (usada em layout.css) */
+  --col-rotulo: clamp(200px, 20vw, 280px);
+  --gap-rotulo: clamp(24px, 3vw, 48px);
+}
+
+/* reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px; /* links #secao param abaixo do menu fixo */
+}
+
+/* Quando a rolagem suave do JS está ativa, o CSS não pode suavizar junto. */
+html.smooth {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+::selection {
+  background: #fff;
+  color: var(--bg);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* títulos */
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  font-weight: 500;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 108px);
+  line-height: .95;
+  letter-spacing: -.045em;
+  color: #fff;
+  max-width: 6.2em;
+}
+
+/* O "V" maiúsculo ficava colado no "i" por causa do letter-spacing apertado. */
+.kv {
+  margin-right: .045em;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  margin-bottom: 28px;
+}
+
+h3 {
+  font-size: clamp(26px, 2.6vw, 32px);
+  letter-spacing: -.03em;
+}
+
+/* canvas dos pontinhos flutuando, fixo atrás de tudo */
+#dots {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Quem pediu menos animação no sistema não vê transições. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

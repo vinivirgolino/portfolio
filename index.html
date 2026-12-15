@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinicius Virgolino · Desenvolvedor</title>
+  <meta name="description" content="Portfólio de Vinicius Virgolino. Estudante de Engenharia de Software na PUC-Campinas. Desenvolvo soluções completas para problemas reais, da interface ao banco de dados. Projetos: Cavic Bordados, MesclaInvest, ClimAlerta e NotaDez.">
+  <meta name="theme-color" content="#0c1d42">
+
+  <!-- prévia quando o link é compartilhado (WhatsApp, LinkedIn...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vinicius Virgolino · Desenvolvedor">
+  <meta property="og:description" content="Estudante de Engenharia de Software na PUC-Campinas. Desenvolvo soluções completas para problemas reais, da interface ao banco de dados.">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- fontes: Inter (texto) e Inter Tight (títulos), do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap">
+
+  <!-- estilos do site (a ordem importa: base, depois layout, depois componentes) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- type="module" já espera o HTML carregar antes de rodar (como defer) -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- pontinhos flutuando no fundo da página (js/modules/particulas.js) -->
+  <canvas id="dots" aria-hidden="true"></canvas>
+
+  <!-- menu do topo -->
+  <nav class="dock" aria-label="Seções">
+    <span class="ind" aria-hidden="true"></span>
+    <a href="#topo" aria-label="Início" data-nome="Início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span class="tx">Início</span></a>
+    <a href="#sobre" aria-label="Sobre" data-nome="Sobre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="tx">Sobre</span></a>
+    <a href="#projetos" aria-label="Projetos" data-nome="Projetos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span class="tx">Projetos</span></a>
+    <a href="#competencias" aria-label="Competências" data-nome="Competências"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span class="tx">Competências</span></a>
+    <a href="#contato" aria-label="Contato" data-nome="Contato"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="tx">Contato</span></a>
+  </nav>
+
+  <!-- ===================== INÍCIO ===================== -->
+  <header class="top" id="topo">
+    <div class="in">
+      <p class="hello rv">Olá, eu sou o</p>
+      <h1 class="rv"><span class="kv">V</span>inicius <span class="kv">V</span>irgolino</h1>
+      <p class="intro rv">Estudante de Engenharia de Software na PUC-Campinas. Desenvolvo soluções completas para problemas reais, da interface ao banco de dados.</p>
+      <a class="hmail rv" href="mailto:vinivirgolino@gmail.com"><span>Contato</span><b>vinivirgolino@gmail.com</b></a>
+
+      <div class="row rv">
+        <a class="btn solid" href="/cv.pdf" download="Currículo Vinicius Virgolino.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          Baixar CV
+        </a>
+        <a class="btn line" href="#projetos">Ver projetos</a>
+        <a class="btn line" href="https://github.com/vinivirgolino" target="_blank" rel="noopener">
+          <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </div>
+
+      <div class="where rv"><span><i></i>Aberto a oportunidades</span><span>·</span><span>Campinas, SP</span></div>
+
+      <!-- partículas que formam </>, celular e banco de dados -->
+      <div class="stage"><canvas id="hero" aria-hidden="true"></canvas></div>
+      <div class="morph" role="group" aria-label="Áreas">
+        <button type="button">Web</button>
+        <button type="button">Mobile</button>
+        <button type="button">Back-end e dados</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre">
+      <div class="wrap sec">
+        <div class="label rv">Sobre</div>
+        <div class="about rv">
+          <h2>Perfil profissional</h2>
+          <p>Estou no <b>5º semestre de Engenharia de Software</b> na PUC-Campinas, com formatura prevista para dezembro de 2028. Busco <b>oportunidades em desenvolvimento de software</b> para contribuir com equipes em produtos reais e seguir evoluindo tecnicamente.</p>
+          <p>Atuo de ponta a ponta, da interface ao back-end e ao banco de dados, em apps mobile e na web. Entre os projetos que entreguei estão o site institucional de um cliente real, um app de investimento simulado para startups universitárias, um sistema de alertas climáticos para pequenos produtores rurais e um sistema web de gestão de notas.</p>
+          <div class="facts">
+            <span>Curso<b>Engenharia de Software</b></span>
+            <span>Faculdade<b>PUC-Campinas</b></span>
+            <span>Formatura<b>Dez/2028</b></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJETOS ===================== -->
+    <section id="projetos">
+      <div class="wrap sec">
+        <div class="label rv">Projetos</div>
+        <div>
+          <h2 class="rv">Projetos em destaque</h2>
+          <!-- os projetos são montados por js/modules/projetos.js a partir de js/data/projetos.js -->
+          <div id="projects"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMPETÊNCIAS ===================== -->
+    <section id="competencias">
+      <div class="wrap sec">
+        <div class="label rv skl">
+          Competências
+          <button type="button" class="vm" id="vm" aria-expanded="false" aria-controls="sk-pop">Ver mais</button>
+          <!-- lista completa, preenchida por js/modules/marquee.js -->
+          <div class="pop" id="sk-pop" role="dialog" aria-label="Todas as competências" hidden></div>
+        </div>
+        <div class="rv">
+          <h2>Tecnologias e ferramentas</h2>
+          <!-- duas faixas que andam em sentidos opostos -->
+          <div class="mq"><div class="mq-track" id="mq1"></div></div>
+          <div class="mq"><div class="mq-track rev" id="mq2"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="contact">
+      <div class="wrap sec">
+        <div class="label rv">Contato</div>
+        <!-- computador: texto à esquerda, e-mail e botões à direita; celular: empilhado -->
+        <div class="contact-grid rv">
+          <div>
+            <h2>Entre em contato</h2>
+            <p>Estou aberto a novas oportunidades em desenvolvimento de software e a conversas sobre projetos. Entre em contato por e-mail ou pelo LinkedIn.</p>
+          </div>
+          <div class="contact-acoes">
+            <a class="mail" href="mailto:vinivirgolino@gmail.com">vinivirgolino@gmail.com</a>
+            <div class="row">
+              <a class="btn solid" href="/cv.pdf" download="Currículo Vinicius Virgolino.pdf">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+                Baixar CV
+              </a>
+              <a class="btn line" href="https://github.com/vinivirgolino" target="_blank" rel="noopener">
+                <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a class="btn line" href="https://www.linkedin.com/in/vinicius-virgolino" target="_blank" rel="noopener">
+                <svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Vinicius Virgolino. Todos os direitos reservados.</div>
+  </footer>
+</body>
+</html>
