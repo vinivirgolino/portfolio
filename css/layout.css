@@ -553,13 +553,6 @@ section {
   }
 }
 
-/* Competências */
-.rotulo-competencias {
-  position: relative;
-  z-index: 5; /* o pop-up abre por cima do marquee */
-  align-self: start;
-}
-
 /* Contato */
 .contato {
   padding-bottom: clamp(72px, 9vw, 120px);

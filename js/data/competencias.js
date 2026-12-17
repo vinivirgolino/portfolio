@@ -2,7 +2,7 @@
  * Dados da seção "Competências".
  *
  * faixa1 e faixa2: as duas linhas do marquee (andam em sentidos opostos).
- * grupos: a lista completa que abre no pop-up "Ver mais".
+ * grupos: a lista completa que abre abaixo das faixas ("Lista completa").
  *
  * Os nomes com ícone precisam existir em js/data/icones.js;
  * os que não existem lá (Scrum, Kanban...) aparecem só com o texto.

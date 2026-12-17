@@ -39,6 +39,8 @@ export const projetos = [
     desenho: 'grafico',
     descricao:
       'App de investimento simulado em startups universitárias do ecossistema Mescla, com carteira e gráficos de desempenho.',
+    detalhes:
+      'Fui responsável pelo front-end do app em Flutter: desenvolvi as telas de login e cadastro, com autenticação pelo Firebase Auth e registro do usuário no Cloud Firestore, a área de perguntas e respostas entre investidores e startups, atualizada em tempo real, o mercado de negociação com a criação de ordens de compra e venda e a tela inicial, com a carteira e o gráfico de desempenho dos tokens.',
     tecnologias: ['Flutter', 'Firebase', 'Node.js', 'TypeScript', 'Firebase Functions', 'fl_chart'],
     imagem: 'assets/img/mesclainvest-poster.jpg',
     video: 'assets/vid/mesclainvest.mp4',
@@ -50,7 +52,9 @@ export const projetos = [
     resumo: '2026 · App mobile e API',
     desenho: 'nuvem',
     descricao:
-      'Alertas climáticos hiperlocais para pequenos produtores rurais, com dados do Open-Meteo, modo offline por SMS, alertas por voz e notificações push.',
+      'Alertas climáticos hiperlocais para pequenos produtores rurais, com dados do Open-Meteo, modo offline, alertas por voz e notificações push.',
+    detalhes:
+      'Fui responsável pelo cadastro da propriedade, com localização por GPS ou marcada no mapa, com busca de endereço e visão de satélite, e pelo modo offline, que guarda os alertas e a conta no aparelho para o app abrir sem internet. Também criei as regras de validação do banco no MongoDB, publiquei o banco no Atlas e o back-end no Render com Docker e escrevi os testes JUnit do servidor Java.',
     tecnologias: ['Flutter', 'Node.js', 'Express 5', 'MongoDB', 'Java 21'],
     imagem: 'assets/img/climalerta-poster.jpg',
     video: 'assets/vid/climalerta.mp4',

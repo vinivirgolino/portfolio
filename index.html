@@ -200,25 +200,20 @@
       <!-- ===================== COMPETÊNCIAS ===================== -->
       <section id="competencias">
         <div class="container secao-grade">
-          <div class="rotulo revelar rotulo-competencias">
+          <div class="rotulo revelar">
             Competências
             <button
               type="button"
-              class="ver-mais"
-              id="ver-mais"
+              class="botao contornado botao-lista"
+              id="botao-lista"
               aria-expanded="false"
-              aria-controls="popup-competencias"
+              aria-controls="lista-competencias"
             >
-              Ver mais
+              <span class="texto-botao">Lista completa</span>
+              <svg class="seta" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </button>
-            <!-- lista completa, preenchida por js/modules/marquee.js -->
-            <div
-              class="popup"
-              id="popup-competencias"
-              role="dialog"
-              aria-label="Todas as competências"
-              hidden
-            ></div>
           </div>
           <div>
             <h2 class="revelar">Tecnologias e ferramentas</h2>
@@ -227,6 +222,12 @@
                chegam na tela, em vez de esperar a entrada terminar. -->
             <div class="faixa"><div class="faixa-trilho" id="faixa-1"></div></div>
             <div class="faixa"><div class="faixa-trilho invertida" id="faixa-2"></div></div>
+            <!-- todas as tecnologias em grupos. As duas camadas de fora fazem a
+               animação de altura (css/components.css); a de dentro é preenchida
+               por js/modules/marquee.js. -->
+            <div class="lista-competencias" id="lista-competencias">
+              <div class="lista-recorte"><div class="lista-grupos"></div></div>
+            </div>
           </div>
         </div>
       </section>

@@ -23,18 +23,18 @@ assets/img/             foto, prints, capas dos vídeos, máscaras dos vídeos e
 assets/vid/             vídeos-demo dos apps e gravação do site da Cavic
 css/base.css            cores (variáveis), fontes, reset
 css/layout.css          menu, início, seções, rodapé e celular
-css/components.css      botões, cartões de projeto, marquee, pop-up, animações
+css/components.css      botões, cartões de projeto, marquee, lista completa, animações
 js/preparar.js          roda antes da página aparecer: liga as animações de entrada
 js/main.js              ponto de entrada: chama cada módulo
 js/data/projetos.js     conteúdo dos projetos  <- edite aqui para mudar projetos
-js/data/competencias.js tecnologias do marquee e do "Ver mais"
+js/data/competencias.js tecnologias do marquee e da "Lista completa"
 js/data/icones.js       ícones das tecnologias (Simple Icons)
 js/modules/             cada comportamento num arquivo:
   navbar.js             destaque do menu na seção ativa
   projetos.js           monta os projetos e anima os desenhos de partículas
   desenhos.js           formas pontilhadas de cada projeto
   particulas.js         pontinhos do fundo e partículas do início
-  marquee.js            faixas de competências e pop-up "Ver mais"
+  marquee.js            faixas de competências e "Lista completa"
   copiar-email.js       clique no e-mail copia o endereço e mostra um aviso
   flow-button.js        contorno tracejado nos botões (hover)
   scroll.js             aparecer ao rolar, rolagem suave e parallax

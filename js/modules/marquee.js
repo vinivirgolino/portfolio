@@ -2,7 +2,8 @@
  * Seção "Competências":
  *  - duas faixas de tecnologias que andam sem parar em sentidos opostos
  *    (lógica do Marquee do Spell UI, feita só com CSS + este JS);
- *  - pop-up "Ver mais" com a lista completa em grupos.
+ *  - botão "Lista completa", que mostra todas as tecnologias em grupos
+ *    logo abaixo das faixas.
  */
 import { faixa1, faixa2, grupos } from '../data/competencias.js';
 import { $, iconeSvg, menosMovimento } from './util.js';
@@ -108,65 +109,32 @@ function animarFaixas() {
   ).observe($('#competencias'));
 }
 
-/* ---------- pop-up "Ver mais" ---------- */
+/* ---------- lista completa ---------- */
 
-const SAIDA_POPUP = 350; // ms; igual à transição de .popup no CSS
-const botao = $('#ver-mais');
-const popup = $('#popup-competencias');
+const TEXTO_FECHADA = 'Lista completa';
+const TEXTO_ABERTA = 'Ver menos';
 
 /**
- * Monta um grupo do pop-up.
+ * Monta um grupo da lista completa.
  * @param {{nome: string, itens: string[]}} grupo
  * @returns {string} HTML
  */
 function htmlDoGrupo(grupo) {
   const itens = grupo.itens.map((item) => `<li>${item}</li>`).join('');
-  return `<div class="popup-grupo"><p>${grupo.nome}</p><ul>${itens}</ul></div>`;
+  return `<div class="lista-grupo"><p>${grupo.nome}</p><ul>${itens}</ul></div>`;
 }
 
-/**
- * Abre ou fecha o pop-up com animação e atualiza o botão.
- * @param {boolean} abrir true abre, false fecha
- */
-function mostrarPopup(abrir) {
-  botao.setAttribute('aria-expanded', abrir);
-  botao.textContent = abrir ? 'Fechar' : 'Ver mais';
-  if (abrir) {
-    popup.hidden = false;
-    // espera um quadro para a transição de entrada funcionar
-    requestAnimationFrame(() => popup.classList.add('aberto'));
-  } else {
-    popup.classList.remove('aberto');
-    // esconde de vez depois que a animação de saída termina
-    setTimeout(() => {
-      // a pessoa pode ter aberto de novo durante a saída
-      if (!popup.classList.contains('aberto')) {
-        popup.hidden = true;
-      }
-    }, SAIDA_POPUP);
-  }
-}
+/** Preenche a lista completa e liga o botão que mostra e esconde. */
+function montarLista() {
+  const botao = $('#botao-lista');
+  const lista = $('#lista-competencias');
+  lista.querySelector('.lista-grupos').innerHTML = grupos.map(htmlDoGrupo).join('');
 
-/** Preenche o pop-up e liga as formas de abrir e fechar. */
-function montarPopup() {
-  popup.innerHTML = grupos.map(htmlDoGrupo).join('');
-
-  botao.addEventListener('click', (evento) => {
-    evento.stopPropagation(); // senão o "clicar fora" fecharia na hora
-    mostrarPopup(popup.hidden);
-  });
-  // Fecha ao clicar fora...
-  document.addEventListener('click', (evento) => {
-    if (!popup.hidden && !popup.contains(evento.target)) {
-      mostrarPopup(false);
-    }
-  });
-  // ...ou ao apertar Esc.
-  document.addEventListener('keydown', (evento) => {
-    if (evento.key === 'Escape' && !popup.hidden) {
-      mostrarPopup(false);
-      botao.focus();
-    }
+  // A animação de abrir e fechar fica toda no CSS (.lista-competencias.aberta).
+  botao.addEventListener('click', () => {
+    const abrir = lista.classList.toggle('aberta');
+    botao.setAttribute('aria-expanded', abrir);
+    botao.querySelector('.texto-botao').textContent = abrir ? TEXTO_ABERTA : TEXTO_FECHADA;
   });
 }
 
@@ -174,5 +142,5 @@ function montarPopup() {
 export function iniciarCompetencias() {
   montarFaixas();
   animarFaixas();
-  montarPopup();
+  montarLista();
 }

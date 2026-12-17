@@ -9,7 +9,6 @@
   /* cores */
   --fundo: #0c1d42; /* fundo azul-marinho do site */
   --fundo-quadro: #11275a; /* fundo dos quadros de imagem */
-  --fundo-popup: #132c63; /* fundo do pop-up "Ver mais" */
   /* fundo translúcido do menu e do aviso: rgb(var(--azul-escuro) / .6) */
   --azul-escuro: 9 22 52;
   --texto: #ffffff; /* texto principal */

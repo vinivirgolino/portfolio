@@ -44,8 +44,8 @@ export function iniciarFlowButton() {
     const ajustar = () => {
       camada.innerHTML = contorno(botao.offsetWidth, botao.offsetHeight);
     };
-    // Refaz ao passar o mouse, caso o tamanho do botão tenha mudado.
-    botao.addEventListener('mouseenter', ajustar);
-    ajustar();
+    // Desenha agora e refaz sempre que o botão muda de tamanho
+    // (por exemplo, quando o texto do "Lista completa" troca para "Ver menos").
+    new ResizeObserver(ajustar).observe(botao);
   });
 }
