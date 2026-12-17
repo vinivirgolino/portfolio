@@ -19,7 +19,8 @@ duplo clique (`file://`). Use um servidor local:
 index.html              HTML de todas as seções
 cv.pdf                  currículo (botão "Baixar CV")
 _headers                cabeçalhos de segurança do Cloudflare Pages (CSP, HSTS...)
-assets/img/             foto, prints, capas dos vídeos, máscaras dos vídeos e favicon
+assets/img/             foto, prints, capas dos vídeos, máscaras dos vídeos, favicon
+                        e previa-link.jpg (imagem de 1200x630 ao compartilhar o link)
 assets/vid/             vídeos-demo dos apps e gravação do site da Cavic
 css/base.css            cores (variáveis), fontes, reset
 css/layout.css          menu, início, seções, rodapé e celular

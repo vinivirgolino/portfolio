@@ -424,6 +424,11 @@ section {
   .foto img {
     object-position: 50% 18%;
   }
+
+  /* no celular o Sobre fica mais perto do início */
+  #sobre {
+    padding-top: 40px;
+  }
 }
 
 .sobre-grade p {
