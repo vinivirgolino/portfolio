@@ -3,6 +3,28 @@
  * Para mudar a cor do site, mexa nas variáveis do :root.
  */
 
+/*
+ * Fontes hospedadas no próprio site, para o navegador do visitante não
+ * avisar o Google a cada visita. Cada arquivo é uma fonte variável (todos
+ * os pesos num arquivo só), recortada para o alfabeto latino.
+ * font-weight limita os pesos aos que o site usa, como era no Google Fonts.
+ * swap: mostra o texto na fonte do sistema até a Inter terminar de carregar.
+ * Licença: assets/fonts/OFL.txt.
+ */
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/inter.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("../assets/fonts/inter-tight.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
 

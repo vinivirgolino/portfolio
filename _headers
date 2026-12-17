@@ -4,13 +4,12 @@
   # HSTS: o navegador só acessa o site por HTTPS durante 2 anos
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   # CSP: de onde o site pode carregar cada tipo de arquivo.
-  # Só arquivos do próprio site ('self'), mais o Google Fonts (CSS em
-  # fonts.googleapis.com e arquivos de fonte em fonts.gstatic.com).
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  # Só arquivos do próprio site ('self'): nem as fontes vêm de fora.
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 # Currículo: o arquivo baixado se chama "Currículo Vinicius Virgolino.pdf".
 # filename= é a versão sem acento (navegadores antigos); filename*= é a com acento (UTF-8).

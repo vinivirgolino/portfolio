@@ -22,7 +22,8 @@ _headers                cabeçalhos de segurança do Cloudflare Pages (CSP, HSTS
 assets/img/             foto, prints, capas dos vídeos, máscaras dos vídeos, favicon
                         e previa-link.jpg (imagem de 1200x630 ao compartilhar o link)
 assets/vid/             vídeos-demo dos apps e gravação do site da Cavic
-css/base.css            cores (variáveis), fontes, reset
+assets/fonts/           fontes Inter e Inter Tight (.woff2) e a licença delas (OFL.txt)
+css/base.css            cores (variáveis), fontes (@font-face), reset
 css/layout.css          menu, início, seções, rodapé e celular
 css/components.css      botões, cartões de projeto, marquee, lista completa, animações
 js/preparar.js          roda antes da página aparecer: liga as animações de entrada
