@@ -17,5 +17,7 @@
   Content-Disposition: attachment; filename="Curriculo Vinicius Virgolino.pdf"; filename*=UTF-8''Curr%C3%ADculo%20Vinicius%20Virgolino.pdf
 
 # Imagens e vídeos mudam pouco: o navegador guarda por 7 dias.
+# Por isso, ao trocar uma imagem ou vídeo, salve com um NOME NOVO e atualize
+# o caminho no HTML/JS; com o mesmo nome, quem já visitou continua vendo o antigo.
 /assets/*
   Cache-Control: public, max-age=604800
