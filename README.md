@@ -48,3 +48,11 @@ js/modules/             cada comportamento num arquivo:
 Workers & Pages → Create → Pages → conectar ao GitHub → escolher este
 repositório. Framework preset: **None**, build command: **vazio**,
 build output directory: **/** (raiz). Cada push na `main` publica sozinho.
+
+## Acessos (Cloudflare Web Analytics)
+
+As visitas aparecem no Cloudflare em **Workers & Pages → vinicius-virgolino →
+Metrics → Web Analytics**. Não usa cookies. O Cloudflare coloca o script de
+contagem na página sozinho; por isso a CSP do `_headers` libera
+`static.cloudflareinsights.com` (script) e `cloudflareinsights.com` (envio dos
+dados). Se desligar o Web Analytics, pode tirar esses dois endereços da CSP.

@@ -5,7 +5,10 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   # CSP: de onde o site pode carregar cada tipo de arquivo.
   # Só arquivos do próprio site ('self'): nem as fontes vêm de fora.
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  # Única exceção: o Cloudflare Web Analytics, que o Cloudflare coloca na página
+  # sozinho. O script vem de static.cloudflareinsights.com (script-src) e envia as
+  # visitas para cloudflareinsights.com (connect-src); sem isso o painel fica zerado.
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
